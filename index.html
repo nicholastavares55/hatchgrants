@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HatchGrants — Every small-business grant, matched to you, before the deadline</title>
+<meta name="description" content="HatchGrants tracks every small-business grant, contest, and fund — then alerts you about the ones YOU qualify for before they close. Stop scrolling listicles and missing free money." />
+<meta property="og:title" content="HatchGrants — small-business grants, matched to you, before the deadline" />
+<meta property="og:description" content="We watch every small-business grant so you don't miss the one with your name on it." />
+<meta property="og:type" content="website" />
+<meta name="theme-color" content="#f6f1e7" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%B1%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  /* =========================================================================
+     HatchGrants — "The Ledger": a warm main-street, paper-and-ink aesthetic.
+     Chunky grotesque display (Bricolage) + editorial serif body (Newsreader) +
+     ledger mono (DM Mono). Deep growth-green, honey, and a clay-orange pop.
+     Deliberately LIGHT + warm — the opposite of ReelGrants' darkened cinema,
+     so the two Perch scouts read as siblings, not twins.
+     ========================================================================= */
+  :root{
+    --paper:#f6f1e7;     --paper-2:#efe7d6;
+    --card:#fffdf8;      --card-2:#f8f2e5;
+    --line:#e4dac4;      --line-soft:#ede4d2;
+    --ink:#1f1c16;       --ink-soft:#4c473b;  --muted:#7c7463;  --muted-2:#a89e87;
+    --green:#1f6b43;     --green-2:#2f8f5b;    --green-deep:#15482e;
+    --clay:#c2562f;      --clay-2:#dd6e44;
+    --honey:#b88a22;     --honey-bg:rgba(184,138,34,.13);
+    --open:#1f6b43;      --open-bg:rgba(47,143,91,.14);
+    --radius:16px;       --maxw:1080px;
+    --shadow:0 22px 56px rgba(54,40,14,.12);
+    --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;overflow-x:hidden}
+  body{
+    font-family:'Newsreader',Georgia,serif;color:var(--ink);
+    background:var(--paper);line-height:1.55;-webkit-font-smoothing:antialiased;
+    overflow-x:hidden;font-size:17px;
+  }
+  /* paper grain */
+  body::after{content:"";position:fixed;inset:0;background-image:var(--grain);
+    background-size:180px;opacity:.045;pointer-events:none;z-index:9999;mix-blend-mode:multiply}
+  h1,h2,h3,.display{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.04}
+  .mono{font-family:'DM Mono',ui-monospace,monospace}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--green);color:var(--paper)}
+
+  /* ---------- nav ---------- */
+  nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0;position:relative;z-index:5}
+  .logo{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:23px;display:flex;align-items:center;gap:10px;letter-spacing:-.03em}
+  .logo .sprout{width:22px;height:22px;flex:none;display:inline-block}
+  .nav-cta{border:1.5px solid var(--green);color:var(--green);padding:9px 18px;border-radius:999px;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:13.5px;transition:.2s}
+  .nav-cta:hover{background:var(--green);color:var(--paper)}
+
+  /* ---------- marquee (ticker tape) ---------- */
+  .marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    background:linear-gradient(90deg,var(--paper-2),var(--card),var(--paper-2));overflow:hidden;white-space:nowrap;position:relative;z-index:4}
+  .marquee .track{display:inline-block;padding:10px 0;animation:slide 46s linear infinite;font-size:13px;font-family:'DM Mono',monospace}
+  .marquee:hover .track{animation-play-state:paused}
+  .marquee .item{margin:0 30px;color:var(--muted)}
+  .marquee .item b{color:var(--clay);font-weight:500}
+  .marquee .dot{color:var(--green-2)}
+  @keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* ---------- hero ---------- */
+  .hero-wrap{position:relative;overflow:hidden}
+  .hero-wrap::before{content:"";position:absolute;top:-300px;left:50%;transform:translateX(-50%);
+    width:1150px;height:780px;background:radial-gradient(ellipse at center,rgba(47,143,91,.16),rgba(184,138,34,.07) 44%,transparent 70%);
+    pointer-events:none;filter:blur(10px)}
+  .hero{position:relative;padding:52px 0 40px;text-align:center;z-index:2}
+  .laurel{display:inline-flex;align-items:center;gap:10px;font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--green-deep);border:1px solid var(--line);background:var(--card);
+    padding:8px 16px;border-radius:999px;margin-bottom:26px}
+  .laurel .live{width:7px;height:7px;border-radius:50%;background:var(--green-2);box-shadow:0 0 0 0 rgba(47,143,91,.6);animation:pulse 2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(47,143,91,.5)}70%{box-shadow:0 0 0 9px rgba(47,143,91,0)}100%{box-shadow:0 0 0 0 rgba(47,143,91,0)}}
+  .hero h1{font-size:clamp(34px,7.6vw,80px);margin-bottom:22px}
+  .hero h1 em{font-style:italic;font-weight:500;font-family:'Newsreader',serif;color:var(--clay)}
+  .hero p.sub{font-size:clamp(17px,2.2vw,21px);color:var(--ink-soft);max-width:620px;margin:0 auto 30px;line-height:1.5}
+
+  /* staggered load reveal */
+  .reveal{opacity:0;transform:translateY(16px);animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards}
+  @keyframes rise{to{opacity:1;transform:none}}
+  .d1{animation-delay:.05s}.d2{animation-delay:.16s}.d3{animation-delay:.28s}.d4{animation-delay:.4s}.d5{animation-delay:.54s}
+
+  /* ---------- capture ---------- */
+  .capture{display:flex;gap:10px;max-width:560px;margin:0 auto;flex-wrap:wrap;justify-content:center}
+  .capture input,.capture select{flex:1;min-width:210px;padding:15px 16px;border:1.5px solid var(--line);border-radius:12px;
+    font-size:15px;font-family:'Newsreader',serif;background:var(--card);color:var(--ink)}
+  .capture input::placeholder{color:var(--muted-2)}
+  .capture input:focus,.capture select:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(47,143,91,.12)}
+  .capture button{background:var(--green);color:var(--paper);border:none;padding:15px 26px;border-radius:12px;
+    font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:15px;cursor:pointer;transition:transform .08s,background .2s,box-shadow .2s;
+    width:100%;max-width:560px;box-shadow:0 10px 26px rgba(31,107,67,.24)}
+  .capture button:hover{background:var(--green-deep);transform:translateY(-1px)}
+  .micro{font-family:'DM Mono',monospace;font-size:12px;color:var(--muted);margin-top:13px;letter-spacing:.01em}
+
+  /* ---------- the ledger (tracker) ---------- */
+  .ledger{margin:46px auto 0;max-width:920px;background:var(--card);
+    border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;text-align:left}
+  /* awning stripe top */
+  .awning{height:12px;background:repeating-linear-gradient(90deg,var(--green) 0 26px,var(--card-2) 26px 52px)}
+  .prog-head{padding:17px 20px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line-soft)}
+  .prog-head .title{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:18px}
+  .prog-head .stamp{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:7px}
+  .prog-head .stamp .live{width:7px;height:7px;border-radius:50%;background:var(--green-2);animation:pulse 2s infinite}
+  .filters{display:flex;flex-wrap:wrap;gap:7px;padding:14px 20px}
+  .chip{font-family:'Bricolage Grotesque',sans-serif;font-size:12.5px;font-weight:700;padding:7px 13px;border-radius:999px;border:1px solid var(--line);
+    background:transparent;color:var(--muted);cursor:pointer;transition:.15s;white-space:nowrap}
+  .chip:hover{color:var(--ink);border-color:var(--muted-2)}
+  .chip.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .chip.open-chip.active{background:var(--green);border-color:var(--green)}
+  .matchcta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;
+    padding:14px 20px;background:linear-gradient(90deg,rgba(47,143,91,.10),transparent);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
+  .matchcta .txt{font-size:15px;color:var(--ink-soft)}
+  .matchcta .txt b{color:var(--green-deep);font-weight:500}
+  .matchcta a{background:var(--clay);color:var(--paper);font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:13px;padding:10px 17px;border-radius:999px;white-space:nowrap;transition:.2s}
+  .matchcta a:hover{background:var(--clay-2)}
+  .rows{max-height:474px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+  .rows::-webkit-scrollbar{width:8px}.rows::-webkit-scrollbar-thumb{background:var(--line);border-radius:8px}
+  .row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:15px 20px;
+    border-top:1px solid var(--line-soft);transition:background .15s}
+  .row:first-child{border-top:none}
+  .row:hover{background:var(--card-2)}
+  .row .idx{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted-2);width:26px;flex:none}
+  .row .body{flex:1;min-width:0}
+  .row .name{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:15.5px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .row .name .ext{color:var(--muted-2);font-size:12px;opacity:0;transition:.15s;font-family:'DM Mono',monospace}
+  .row:hover .name .ext{opacity:1}
+  .row .meta{color:var(--muted);font-size:12.5px;margin-top:3px;font-family:'DM Mono',monospace;letter-spacing:-.01em}
+  .row .right{text-align:right;white-space:nowrap;flex:none}
+  .row .amt{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:13.5px;color:var(--ink)}
+  .tag{display:inline-block;font-family:'DM Mono',monospace;font-size:10.5px;font-weight:500;
+    padding:3px 8px;border-radius:6px;margin-top:5px;letter-spacing:.05em}
+  .tag.open{background:var(--open-bg);color:var(--open)}
+  .tag.soon{background:var(--honey-bg);color:var(--honey)}
+  .tag.rolling{background:var(--open-bg);color:var(--open)}
+  .tag.recur{background:rgba(124,116,99,.12);color:var(--muted)}
+  .count{padding:13px 20px;font-family:'DM Mono',monospace;font-size:12px;color:var(--muted);border-top:1px solid var(--line-soft)}
+
+  /* ---------- sections ---------- */
+  section.block{padding:80px 0;position:relative}
+  .rule{max-width:var(--maxw);margin:0 auto;border:none;border-top:1px solid var(--line)}
+  .eyebrow{text-align:center;color:var(--clay);font-family:'DM Mono',monospace;font-weight:500;font-size:12px;
+    text-transform:uppercase;letter-spacing:.18em;margin-bottom:14px}
+  h2.center{text-align:center;font-size:clamp(28px,4.4vw,46px);margin-bottom:46px}
+  h2.center em{font-style:italic;font-weight:500;font-family:'Newsreader',serif;color:var(--clay)}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .step{background:var(--card);border:1px solid var(--line);
+    padding:30px 26px;border-radius:var(--radius);position:relative;overflow:hidden;transition:.25s;box-shadow:0 6px 18px rgba(54,40,14,.05)}
+  .step:hover{border-color:var(--green-2);transform:translateY(-3px)}
+  .step .n{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;color:var(--green);font-size:38px;margin-bottom:14px}
+  .step h3{font-size:20px;margin-bottom:10px;font-weight:700}
+  .step p{color:var(--ink-soft);font-size:15px;line-height:1.6}
+
+  .why{max-width:760px;margin:0 auto;display:grid;gap:2px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--line)}
+  .why .line{display:flex;gap:16px;align-items:flex-start;padding:24px 28px;background:var(--card)}
+  .why .ck{font-family:'Bricolage Grotesque',sans-serif;color:var(--green);font-weight:800;font-size:20px;flex:none;line-height:1.2}
+  .why strong{font-weight:500;font-family:'Bricolage Grotesque',sans-serif;font-size:16px}
+  .why .muted{color:var(--ink-soft);display:block;margin-top:4px;font-size:15px}
+
+  .faq{max-width:720px;margin:0 auto}
+  details{border:1px solid var(--line);border-radius:14px;padding:20px 24px;margin-bottom:12px;background:var(--card);cursor:pointer}
+  details summary{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:16px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px}
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{content:'+';color:var(--clay);font-size:24px;font-family:'DM Mono',monospace;flex:none}
+  details[open] summary::after{content:'\2013'}
+  details p{color:var(--ink-soft);margin-top:14px;font-size:15px;line-height:1.65}
+
+  .closer{text-align:center}
+  .closer h2{font-size:clamp(30px,5vw,54px);margin-bottom:18px}
+  .closer em{font-style:italic;font-weight:500;font-family:'Newsreader',serif;color:var(--clay)}
+  .closer .sub{color:var(--ink-soft);max-width:540px;margin:0 auto 30px;font-size:18px}
+
+  footer{border-top:1px solid var(--line);padding:46px 0 60px;color:var(--muted);font-size:13.5px;text-align:center;background:var(--paper-2)}
+  footer .logo{justify-content:center;margin-bottom:10px;font-size:18px}
+  footer .fine{margin-top:8px;font-family:'DM Mono',monospace;font-size:11px;color:var(--muted-2);max-width:540px;margin-left:auto;margin-right:auto;line-height:1.6}
+
+  .ok{padding:16px 18px;background:var(--open-bg);color:var(--green-deep);border:1px solid rgba(47,143,91,.28);
+    border-radius:12px;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;width:100%;text-align:center}
+
+  @media(max-width:760px){
+    .steps{grid-template-columns:1fr}
+    .hero{padding:34px 0 30px}
+    .row .idx{display:none}
+    section.block{padding:60px 0}
+  }
+  @media(max-width:560px){
+    body{font-size:16px}
+    .brk{display:none}
+    .hero{padding:30px 0 26px}
+    .hero h1{font-size:clamp(28px,7.4vw,46px);overflow-wrap:break-word;hyphens:none}
+    .hero p.sub{font-size:16px;margin-bottom:26px}
+    .laurel{letter-spacing:.08em;font-size:10.5px;padding:7px 13px;max-width:100%}
+    .capture{flex-direction:column}
+    .capture input,.capture select,.capture button{min-width:0;width:100%;flex:none}
+
+    /* tracker rows stack vertically so long award text never clips */
+    .row{flex-direction:column;align-items:flex-start;gap:7px;padding:15px 16px}
+    .row .body{width:100%}
+    .row .name{font-size:15px}
+    .row .right{width:100%;text-align:left;white-space:normal;margin-top:1px;
+      display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 11px}
+    .row .right br{display:none}
+    .row .amt{font-size:13px}
+    .row .tag{margin-top:0}
+
+    .prog-head{padding:15px 16px 12px}
+    .prog-head .title{font-size:16px}
+    .filters{padding:12px 16px}
+    .matchcta{padding:13px 16px}
+    .matchcta .txt{font-size:14px}
+    .why .line{padding:20px 18px}
+    .why .muted{font-size:14.5px}
+    details{padding:18px 18px}
+    .closer .sub{font-size:16px}
+    h2.center{font-size:clamp(23px,5.6vw,46px);margin-bottom:34px;text-wrap:balance}
+    .closer h2{font-size:clamp(25px,6.4vw,54px);text-wrap:balance}
+    section.block{padding:54px 0}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <nav>
+    <div class="logo">
+      <svg class="sprout" viewBox="0 0 24 24" fill="none" stroke="#1f6b43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 22V11"/><path d="M12 11c0-3.5-2.6-6-6-6 0 3.5 2.6 6 6 6Z" fill="#2f8f5b" stroke="#1f6b43"/>
+        <path d="M12 11c0-4 2.9-6.5 6.5-6.5C18.5 8.5 15.6 11 12 11Z" fill="#b88a22" stroke="#1f6b43"/>
+      </svg>
+      HatchGrants
+    </div>
+    <a class="nav-cta" href="#join">Get alerts</a>
+  </nav>
+</div>
+
+<!-- ticker of what's open now -->
+<div class="marquee" id="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
+
+<div class="hero-wrap">
+  <div class="wrap">
+    <header class="hero">
+      <div class="laurel reveal d1"><span class="live"></span> <span id="laurel-count">Live</span> · grants tracked</div>
+      <h1 class="reveal d2">There's grant money <br class="brk">with <em>your name</em> on it.</h1>
+      <p class="sub reveal d3">HatchGrants watches every small-business grant, contest, and fund — then alerts you about the ones <em>you</em> actually qualify for, before they close. No listicles. No spreadsheets. No "found out too late."</p>
+
+      <form class="capture reveal d4" id="join" data-capture method="POST">
+        <input type="email" name="email" placeholder="you@email.com" required aria-label="Email" />
+        <select name="discipline" id="discipline-input" aria-label="What kind of business?">
+          <option value="">What kind of business?</option>
+          <option value="General">Any / general small business</option>
+          <option value="Women-Owned">Women-owned</option>
+          <option value="Minority-Owned">Minority-owned (BIPOC)</option>
+          <option value="Veteran-Owned">Veteran-owned</option>
+          <option value="Startup/Tech">Startup / tech</option>
+          <option value="Restaurant/Retail">Restaurant / retail</option>
+          <option value="Maker/Creative">Maker / artisan / creative</option>
+        </select>
+        <button type="submit">Alert me about grants I qualify for →</button>
+      </form>
+      <p class="micro reveal d4">Free to join · No card · We only email you about grants that fit + deadlines that matter.</p>
+
+      <!-- THE LEDGER: live tracker, loaded from grants.json -->
+      <div class="ledger reveal d5">
+        <div class="awning"></div>
+        <div class="prog-head">
+          <div class="title">The Ledger — live small-business grant tracker</div>
+          <div class="stamp"><span class="live"></span> <span id="verified">verified Jun 2026</span></div>
+        </div>
+        <div class="filters" id="filters"></div>
+        <div class="matchcta" id="matchcta"></div>
+        <div class="rows" id="rows"><div class="count">Loading the ledger…</div></div>
+        <div class="count" id="count"></div>
+      </div>
+    </header>
+  </div>
+</div>
+
+<section class="block">
+  <div class="wrap">
+    <div class="eyebrow">How it works</div>
+    <h2 class="center">Three steps to <em>never miss</em> free money</h2>
+    <div class="steps">
+      <div class="step"><div class="n">01</div><h3>Tell us about your business</h3><p>Type, stage, and where you're based. Thirty seconds — it's how we match you instead of dumping a 50-grant listicle in your lap.</p></div>
+      <div class="step"><div class="n">02</div><h3>We watch every fund 24/7</h3><p>Amber Grant, Hello Alice, FedEx, Comcast RISE, Verizon, SBIR, Cartier, veteran and maker funds — dozens of programs. We track each window and re-verify so a stale list never burns you.</p></div>
+      <div class="step"><div class="n">03</div><h3>You get matched alerts</h3><p>"A grant you qualify for just opened" — then a nudge at 14, 3, and 1 days before it closes. First to know, on time, every time.</p></div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule" />
+
+<section class="block">
+  <div class="wrap">
+    <div class="eyebrow">Why not just google "small business grants"?</div>
+    <h2 class="center">Because the free lists make <em>you</em> do the work</h2>
+    <div class="why">
+      <div class="line"><span class="ck">✦</span><div><strong>They don't know you.</strong><span class="muted">A 50-grant listicle still leaves you to figure out which six fit your type, stage, and state. We match.</span></div></div>
+      <div class="line"><span class="ck">✦</span><div><strong>They go stale.</strong><span class="muted">Half the "grants" in those posts closed last year. We re-verify each window and only flag what's actually open.</span></div></div>
+      <div class="line"><span class="ck">✦</span><div><strong>They don't remind you.</strong><span class="muted">The grant you bookmarked in spring closes this month — and you forgot. We nudge you before every deadline.</span></div></div>
+      <div class="line"><span class="ck">✦</span><div><strong>One missed deadline = $5k–$100k gone.</strong><span class="muted">A few dollars a month to never miss the one with your name on it.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule" />
+
+<section class="block">
+  <div class="wrap faq">
+    <div class="eyebrow">Questions</div>
+    <h2 class="center">Good to know</h2>
+    <details open><summary>Is the grant info real?</summary><p>Yes. The ledger above is loaded from our live database of real, currently-tracked small-business grants (Amber Grant, Hello Alice, FedEx, Comcast RISE, Verizon Digital Ready, SBIR, Cartier and more). We show the typical window when a program is between cycles, and only flag "OPEN NOW" for programs that genuinely accept applications now. Every link goes straight to the source — accuracy is the whole point.</p></details>
+    <details><summary>What does it cost?</summary><p>The public ledger and a weekly "newly opened" email are free. A low monthly plan unlocks personalized matches, per-deadline alerts, saved watches, and text alerts. Join the early list to lock in founding-member pricing.</p></details>
+    <details><summary>Who is this for?</summary><p>Owners of small and growing businesses — women-, minority-, and veteran-owned, startups, restaurants and retail, makers and solo founders — chasing non-dilutive grant money. A Pro plan is coming for accelerators, chambers, and grant consultants.</p></details>
+    <details><summary>How will I get alerted?</summary><p>Email during early access, with instant text alerts coming for members. Deadlines don't wait, so we build for "the moment it opens," not "next month's roundup."</p></details>
+  </div>
+</section>
+
+<hr class="rule" />
+
+<section class="block closer">
+  <div class="wrap">
+    <div class="eyebrow">Last call</div>
+    <h2>Stop scrolling.<br>Start <em>applying.</em></h2>
+    <p class="sub">Join the early list and we'll alert you about the grants your business qualifies for — before they close.</p>
+    <form class="capture" data-capture method="POST" style="max-width:460px">
+      <input type="email" name="email" placeholder="you@email.com" required aria-label="Email" />
+      <button type="submit">Alert me →</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="logo">
+      <svg class="sprout" viewBox="0 0 24 24" fill="none" stroke="#1f6b43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 22V11"/><path d="M12 11c0-3.5-2.6-6-6-6 0 3.5 2.6 6 6 6Z" fill="#2f8f5b" stroke="#1f6b43"/>
+        <path d="M12 11c0-4 2.9-6.5 6.5-6.5C18.5 8.5 15.6 11 12 11Z" fill="#b88a22" stroke="#1f6b43"/>
+      </svg>
+      HatchGrants
+    </div>
+    <div>A Perch product 🌱 · We watch so you don't miss the money.</div>
+    <div class="fine">Independent service · not affiliated with any listed grant or funder. Award amounts and windows are our best verification — always confirm on the funder's official page before applying.</div>
+  </div>
+</footer>
+
+<script>
+/* ============================================================================
+   THE LEDGER — loads the live fund database (grants.json) and renders it.
+   Falls back to a small seed if the fetch ever fails, so the page is never empty.
+   Same proven tracker core as ReelGrants — different data, different copy.
+   ============================================================================ */
+const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const TODAY = new Date();
+
+const FALLBACK = {grants:[
+  {name:"Amber Grant for Women",funder:"WomensNet",category:"Women-Owned",award_amount:"$10,000/mo + $25,000 year-end",deadline:"rolling (monthly)",status:"rolling",url:"https://ambergrantsforwomen.com/"},
+  {name:"Hello Alice Small Business Grants",funder:"Hello Alice",category:"General",award_amount:"$5,000–$50,000",deadline:"rolling (recurring cycles)",status:"rolling",url:"https://helloalice.com/grants/"},
+  {name:"SBIR / STTR Awards",funder:"U.S. federal agencies",category:"Startup/Tech",award_amount:"$50,000–$1.7M+",deadline:"rolling (continuous)",status:"rolling",url:"https://www.sbir.gov/funding"}
+]};
+
+/* normalize the grants.json statuses into display buckets */
+function bucket(s){
+  s = (s||"").toLowerCase();
+  if(s==="open") return "open";
+  if(s==="rolling") return "rolling";
+  if(s.includes("opening")||s.includes("soon")) return "soon";
+  if(s==="verify") return "verify";
+  return "recur"; // closed-recurring
+}
+const TAGTXT = {open:"OPEN NOW",soon:"OPENS SOON",rolling:"OPEN NOW",recur:"TYPICAL WINDOW"};
+
+function isoDate(str){
+  const m = (str||"").match(/(\d{4})-(\d{2})-(\d{2})/);
+  if(!m) return null;
+  const d = new Date(+m[1],+m[2]-1,+m[3]);
+  return isNaN(d) ? null : d;
+}
+function daysLeft(d){ return Math.ceil((d - TODAY)/86400000); }
+
+/* turn a deadline string into a short, human "when" */
+function whenText(g,b){
+  const d = isoDate(g.deadline);
+  if(d){
+    const dl = daysLeft(d);
+    const date = MONTHS[d.getMonth()]+" "+d.getDate();
+    if(b==="open"||b==="rolling") return dl>=0 ? `Closes ${date} · ${dl} day${dl!==1?"s":""} left` : `Closed ${date}`;
+    if(b==="soon"){ return "By "+date; }
+    return date;
+  }
+  if(b==="rolling"){
+    const t=(g.deadline||"").toLowerCase();
+    if(t.includes("month")) return "Rolling · apply monthly";
+    if(t.includes("quarter")) return "Rolling · quarterly cycles";
+    return "Rolling · apply anytime";
+  }
+  if(b==="recur"){
+    // show the descriptive window straight from the data, lightly cleaned
+    let t=(g.deadline||"").trim();
+    return t ? ("Typically "+t.replace(/^annual\s*/i,"annual ").replace(/^recurring\s*/i,"")) : "Annual";
+  }
+  return (g.deadline||"—");
+}
+
+let DATA = [], active = "All";
+const FILTERS = ["All","Open now","Women-Owned","Minority-Owned","Veteran-Owned","Startup/Tech","Restaurant/Retail","Maker/Creative"];
+const FILTER_LABEL = {"Women-Owned":"Women-owned","Minority-Owned":"Minority-owned","Veteran-Owned":"Veteran-owned","Startup/Tech":"Startup / tech","Restaurant/Retail":"Restaurant / retail","Maker/Creative":"Maker / creative"};
+
+function passes(g){
+  const b = bucket(g.status);
+  if(b==="verify") return false;            // never surface unverified funds
+  if(active==="All") return true;
+  if(active==="Open now") return b==="open"||b==="rolling";
+  return g.category===active;
+}
+function rank(g){
+  const b = bucket(g.status), order={open:0,rolling:1,soon:2,recur:3}[b];
+  const d = isoDate(g.deadline);
+  const dl = ((b==="open"||b==="rolling")&&d)?Math.max(daysLeft(d),0):999;
+  return order*1000 + dl;
+}
+
+function render(){
+  const list = DATA.filter(passes).sort((a,b)=>rank(a)-rank(b));
+  const rows = document.getElementById("rows");
+  rows.innerHTML = list.map((g,i)=>{
+    const b = bucket(g.status);
+    const cls = b, label = TAGTXT[b];
+    const when = whenText(g,b);
+    return `<a class="row" href="${g.url}" target="_blank" rel="noopener">
+      <span class="idx">${String(i+1).padStart(2,"0")}</span>
+      <span class="body">
+        <span class="name">${g.name} <span class="ext">↗ apply</span></span>
+        <span class="meta">${g.funder} · ${(FILTER_LABEL[g.category]||g.category)}</span>
+      </span>
+      <span class="right"><span class="amt">${g.award_amount||"—"}</span><br>
+        <span class="tag ${cls}">${label}</span><br>
+        <span class="meta" style="font-size:11px">${when}</span>
+      </span></a>`;
+  }).join("") || `<div class="count">No funds in this category yet — check "All".</div>`;
+
+  const openNow = DATA.filter(g=>["open","rolling"].includes(bucket(g.status))).length;
+  const soon = DATA.filter(g=>bucket(g.status)==="soon").length;
+  const shownOpen = list.filter(g=>["open","rolling"].includes(bucket(g.status))).length;
+  document.getElementById("count").textContent =
+    `${list.length} shown · ${shownOpen} open right now${active!=="All"?` · filter: ${FILTER_LABEL[active]||active}`:""}`;
+
+  const who = active==="All"||active==="Open now" ? "you" : (FILTER_LABEL[active]||active).toLowerCase()+" businesses";
+  const lead = (active==="All"||active==="Open now")
+    ? `<b>${DATA.length} grants</b> tracked · <b>${openNow}</b> open now${soon?`, <b>${soon}</b> opening soon`:""}.`
+    : `<b>${list.length} match ${who}</b> — <b>${shownOpen}</b> open now.`;
+  document.getElementById("matchcta").innerHTML =
+    `<span class="txt">${lead} We alert you the moment a matching one opens.</span>`+
+    `<a href="#join" onclick="preset()">${active==="All"||active==="Open now"?"Match me →":"Alert me about these →"}</a>`;
+}
+
+function preset(){
+  const sel=document.getElementById("discipline-input");
+  if(sel){ const opt=[...sel.options].find(o=>o.value===active); sel.value = opt?active:""; }
+  setTimeout(()=>{const i=document.querySelector('#join input[name="email"]'); if(i) i.focus();},350);
+}
+function buildFilters(){
+  const f=document.getElementById("filters");
+  f.innerHTML=FILTERS.map(x=>{
+    const lbl = FILTER_LABEL[x]||x;
+    const oc = x==="Open now"?" open-chip":"";
+    return `<button class="chip${oc}${x===active?" active":""}" data-f="${x}">${lbl}</button>`;
+  }).join("");
+  f.querySelectorAll(".chip").forEach(c=>c.addEventListener("click",()=>{active=c.dataset.f;buildFilters();render();}));
+}
+function buildMarquee(){
+  const opens = DATA.filter(g=>["open","rolling"].includes(bucket(g.status)));
+  if(!opens.length){document.getElementById("marquee").style.display="none";return;}
+  const items = opens.map(g=>{
+    const w = whenText(g,bucket(g.status));
+    return `<span class="item"><span class="dot">●</span> OPEN — <b>${g.name}</b> · ${g.award_amount||""} · ${w}</span>`;
+  }).join("");
+  document.getElementById("track").innerHTML = items+items; // duplicate for seamless loop
+}
+
+fetch("grants.json").then(r=>r.json()).catch(()=>FALLBACK).then(j=>{
+  DATA = (j.grants||[]).filter(g=>bucket(g.status)!=="verify");
+  document.getElementById("laurel-count").textContent = DATA.length+" grants";
+  buildFilters(); buildMarquee(); render();
+}).catch(()=>{
+  DATA = FALLBACK.grants; buildFilters(); buildMarquee(); render();
+});
+
+/* ===== Signup capture — shared detached Supabase project (anon key is INSERT-only).
+   source is hardcoded 'hatchgrants' so this product's signups stay separate from
+   ReelGrants in the same table. ===== */
+const SUPABASE_URL = "https://wdmsgihryfcoflawoqyy.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndkbXNnaWhyeWZjb2ZsYXdvcXl5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODIwNTMxNTQsImV4cCI6MjA5NzYyOTE1NH0.rsNcaRDHohuB4Y2ylyHHV1NtZvT5Y6A9Jm2Wo6i7-TE";
+const PRODUCT_SOURCE = "hatchgrants";
+document.querySelectorAll('form[data-capture]').forEach(form=>{
+  form.addEventListener('submit', async (e)=>{
+    e.preventDefault();
+    const emailEl=form.querySelector('input[name="email"]');
+    const email=emailEl?emailEl.value.trim():"";
+    const disc=form.querySelector('select[name="discipline"]');
+    const discipline=disc?disc.value:"";
+    if(!email) return;
+    const btn=form.querySelector('button'); const orig=btn.textContent;
+    btn.disabled=true; btn.textContent="Adding you…";
+    const done=(m)=>{form.innerHTML='<div class="ok">'+m+'</div>';};
+    const fail=()=>{btn.disabled=false;btn.textContent=orig;alert("Hmm, that didn't go through — try again in a moment.");};
+    try{
+      if(SUPABASE_URL && SUPABASE_ANON_KEY){
+        const r=await fetch(SUPABASE_URL.replace(/\/$/,'')+"/rest/v1/signups",{
+          method:"POST",
+          headers:{"apikey":SUPABASE_ANON_KEY,"Authorization":"Bearer "+SUPABASE_ANON_KEY,
+                   "Content-Type":"application/json","Prefer":"return=minimal"},
+          body:JSON.stringify({email,discipline,source:PRODUCT_SOURCE})
+        });
+        if(r.ok||r.status===409){done("✓ You're on the list. We'll email you the moment a matching grant opens.");}
+        else{fail();}
+      }else{done("✓ You're on the list. We'll be in touch about matching grants.");}
+    }catch(err){fail();}
+  });
+});
+
+/* ===== Pageview ping — fire-and-forget, isolated, can never block render or the form ===== */
+try{
+  if(SUPABASE_URL && SUPABASE_ANON_KEY){
+    fetch(SUPABASE_URL.replace(/\/$/,'')+"/rest/v1/pageviews",{
+      method:"POST",
+      headers:{"apikey":SUPABASE_ANON_KEY,"Authorization":"Bearer "+SUPABASE_ANON_KEY,
+               "Content-Type":"application/json","Prefer":"return=minimal"},
+      body:JSON.stringify({path:location.pathname,referrer:(document.referrer||null),source:PRODUCT_SOURCE})
+    }).catch(function(){});  // table may not exist yet → silently ignore, page unaffected
+  }
+}catch(e){}
+</script>
+</body>
+</html>

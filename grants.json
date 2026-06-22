@@ -1,0 +1,339 @@
+{
+  "_meta": {
+    "scout": "HatchGrants (working name — verify domain before committing)",
+    "description": "Seed dataset of real, recurring U.S. small-business grants, contests, and fellowships. Powers the free public tracker and seeds the engine's diff store. Each row carries a category for matching and an honest status; monthly/continuous programs are 'rolling', annual programs sit at 'closed-recurring' with their TYPICAL window until re-verified open. We NEVER publish a stale hard deadline as if it were live.",
+    "compiled": "2026-06-21",
+    "verification_note": "Compiled from each program's own page. Rows marked status 'verify' need re-confirmation (program may have paused/changed) and are hidden from the public tracker until confirmed. Award amounts are the published top/typical figures; always confirm on the funder's page before applying.",
+    "categories": ["General", "Women-Owned", "Minority-Owned", "Veteran-Owned", "Startup/Tech", "Restaurant/Retail", "Maker/Creative"],
+    "primary_sources_to_poll": [
+      "Hello Alice grants hub (helloalice.com/grants — recurring partner grants)",
+      "IFundWomen grant database (ifundwomen.com)",
+      "Amber Grant monthly cycle (ambergrantsforwomen.com)",
+      "SBIR/STTR open solicitations (sbir.gov — continuous across agencies)",
+      "Verizon Small Business Digital Ready (digitalready.verizonwireless.com)",
+      "Comcast RISE cycles (comcastrise.com)"
+    ]
+  },
+  "grants": [
+    {
+      "name": "Amber Grant for Women",
+      "funder": "WomensNet",
+      "category": "Women-Owned",
+      "award_amount": "$10,000/mo + $25,000 year-end",
+      "deadline": "rolling (last day of each month)",
+      "eligibility": "Women-owned U.S. (and Canada) small businesses. Monthly award; all monthly winners advance to the $25k annual.",
+      "status": "rolling",
+      "url": "https://ambergrantsforwomen.com/"
+    },
+    {
+      "name": "Freed Fellowship Grant",
+      "funder": "Freed Fellowship",
+      "category": "Maker/Creative",
+      "award_amount": "$500/mo + $2,500 year-end",
+      "deadline": "rolling (monthly)",
+      "eligibility": "Small creative businesses and makers; monthly $500 grant + mentorship, all winners considered for the year-end $2,500.",
+      "status": "rolling",
+      "url": "https://www.freedfellowship.com/grant"
+    },
+    {
+      "name": "HerRise MicroGrant",
+      "funder": "HerSuiteSpot / Yva Jourdan Foundation",
+      "category": "Minority-Owned",
+      "award_amount": "$500+",
+      "deadline": "rolling (last day of each month)",
+      "eligibility": "Women of color-owned small businesses in the U.S. Monthly microgrant.",
+      "status": "rolling",
+      "url": "https://www.hersuitespot.com/herrise/"
+    },
+    {
+      "name": "NASE Growth Grants",
+      "funder": "National Association for the Self-Employed",
+      "category": "General",
+      "award_amount": "up to $4,000",
+      "deadline": "rolling (reviewed monthly)",
+      "eligibility": "NASE members (membership required). Funds a specific business need — equipment, marketing, hiring.",
+      "status": "rolling",
+      "url": "https://www.nase.org/become-a-member/grants-and-scholarships/business-development-grants"
+    },
+    {
+      "name": "Galaxy Grant",
+      "funder": "Hidden Star",
+      "category": "General",
+      "award_amount": "$2,500 (1st) / $1,000 (2nd)",
+      "deadline": "rolling (quarterly cycles)",
+      "eligibility": "U.S. small businesses and entrepreneurs; no restrictions on use of funds.",
+      "status": "rolling",
+      "url": "https://hiddenstar.org/galaxy-grant/"
+    },
+    {
+      "name": "Hello Alice Small Business Grants",
+      "funder": "Hello Alice (partner-funded)",
+      "category": "General",
+      "award_amount": "$5,000–$50,000 (varies by cycle)",
+      "deadline": "rolling (recurring partner cycles)",
+      "eligibility": "U.S. small businesses; specific eligibility varies per partner grant (many for women, BIPOC, veteran founders). Free account to apply.",
+      "status": "rolling",
+      "url": "https://helloalice.com/grants/"
+    },
+    {
+      "name": "IFundWomen Universal Grant Database",
+      "funder": "IFundWomen",
+      "category": "Women-Owned",
+      "award_amount": "varies ($5,000+ typical)",
+      "deadline": "rolling (single application, matched to partner grants)",
+      "eligibility": "Women-owned businesses; one application is matched against IFundWomen's recurring partner grants.",
+      "status": "rolling",
+      "url": "https://ifundwomen.com/grants"
+    },
+    {
+      "name": "SBIR / STTR Awards",
+      "funder": "U.S. federal agencies (SBA-coordinated)",
+      "category": "Startup/Tech",
+      "award_amount": "$50,000–$1.7M+ (Phase I/II)",
+      "deadline": "rolling (continuous solicitations by agency)",
+      "eligibility": "U.S. for-profit small businesses doing R&D with commercialization potential. Non-dilutive federal funding.",
+      "status": "rolling",
+      "url": "https://www.sbir.gov/funding"
+    },
+    {
+      "name": "Warrior Rising VetBiz",
+      "funder": "Warrior Rising",
+      "category": "Veteran-Owned",
+      "award_amount": "grants + mentorship (varies)",
+      "deadline": "rolling",
+      "eligibility": "U.S. military veterans and their families starting or growing a business.",
+      "status": "rolling",
+      "url": "https://www.warriorrising.org/"
+    },
+    {
+      "name": "SoGal Black Founder Startup Grant",
+      "funder": "SoGal Foundation",
+      "category": "Minority-Owned",
+      "award_amount": "$5,000 or $10,000",
+      "deadline": "rolling (recurring cycles)",
+      "eligibility": "Black women / Black nonbinary entrepreneurs with a scalable, registered business.",
+      "status": "rolling",
+      "url": "https://www.ifundwomen.com/sogal"
+    },
+    {
+      "name": "Nav Small Business Grant",
+      "funder": "Nav",
+      "category": "General",
+      "award_amount": "$10,000 (1st) + runner-up awards",
+      "deadline": "annual (typically opens fall, closes ~Dec)",
+      "eligibility": "U.S. small businesses; short application + short pitch on what the funds would do.",
+      "status": "closed-recurring",
+      "url": "https://www.nav.com/business-grant/"
+    },
+    {
+      "name": "FedEx Small Business Grant Contest",
+      "funder": "FedEx",
+      "category": "General",
+      "award_amount": "up to $30,000 (multiple winners)",
+      "deadline": "annual (typically opens late winter)",
+      "eligibility": "U.S. for-profit small businesses shipping or planning to ship; story-driven application + public voting element.",
+      "status": "closed-recurring",
+      "url": "https://www.fedex.com/en-us/small-business/grant-contest.html"
+    },
+    {
+      "name": "Comcast RISE",
+      "funder": "Comcast",
+      "category": "Minority-Owned",
+      "award_amount": "$5,000 cash + marketing/tech package",
+      "deadline": "recurring (quarterly application windows)",
+      "eligibility": "Small businesses; recent cycles open to all small businesses, with emphasis on those owned by women and people of color.",
+      "status": "closed-recurring",
+      "url": "https://www.comcastrise.com/"
+    },
+    {
+      "name": "Verizon Small Business Digital Ready Grant",
+      "funder": "Verizon",
+      "category": "General",
+      "award_amount": "$10,000",
+      "deadline": "recurring (multiple grant cycles per year)",
+      "eligibility": "U.S. small businesses that complete two Digital Ready courses/events to qualify. Free curriculum.",
+      "status": "closed-recurring",
+      "url": "https://www.verizon.com/about/digital-ready"
+    },
+    {
+      "name": "Fast Break for Small Business",
+      "funder": "LegalZoom + NBA/WNBA + Accion Opportunity Fund",
+      "category": "General",
+      "award_amount": "$10,000 grant + LegalZoom services",
+      "deadline": "recurring (annual cycles)",
+      "eligibility": "U.S. small businesses; grants of cash plus legal/business services.",
+      "status": "closed-recurring",
+      "url": "https://www.legalzoom.com/fastbreak"
+    },
+    {
+      "name": "Backing Small Businesses (Amex x Main Street)",
+      "funder": "American Express + Main Street America",
+      "category": "General",
+      "award_amount": "$5,000 (+ ten $25,000 enhancement grants)",
+      "deadline": "annual (typically opens late summer)",
+      "eligibility": "U.S. brick-and-mortar small businesses in commercial districts.",
+      "status": "closed-recurring",
+      "url": "https://www.mainstreet.org/howwecanhelp/backingsmallbusinesses"
+    },
+    {
+      "name": "Stacy's Rise Project",
+      "funder": "Stacy's (Frito-Lay)",
+      "category": "Women-Owned",
+      "award_amount": "$25,000 + mentorship",
+      "deadline": "annual (typically opens spring)",
+      "eligibility": "Women-founded U.S. businesses; grant capital plus mentorship and visibility.",
+      "status": "closed-recurring",
+      "url": "https://www.stacyssnacks.com/rise"
+    },
+    {
+      "name": "Tory Burch Foundation Fellows",
+      "funder": "Tory Burch Foundation",
+      "category": "Women-Owned",
+      "award_amount": "$5,000 grant + education + network",
+      "deadline": "annual (typically opens late fall)",
+      "eligibility": "Women entrepreneurs (early growth) in the U.S.; year-long fellowship with a grant and a trip to the foundation.",
+      "status": "closed-recurring",
+      "url": "https://www.toryburchfoundation.org/programs/fellows-program/"
+    },
+    {
+      "name": "Cartier Women's Initiative",
+      "funder": "Cartier",
+      "category": "Women-Owned",
+      "award_amount": "up to $100,000 (grants tiered)",
+      "deadline": "annual (typically closes ~June)",
+      "eligibility": "Women-run, women-owned for-profit businesses (1–6 years old) with social/environmental impact; global.",
+      "status": "closed-recurring",
+      "url": "https://www.cartierwomensinitiative.com/"
+    },
+    {
+      "name": "Visa Everywhere Initiative",
+      "funder": "Visa",
+      "category": "Startup/Tech",
+      "award_amount": "up to $100,000 (global prizes)",
+      "deadline": "annual (regional then global rounds)",
+      "eligibility": "Early/growth-stage startups solving payment and commerce problems; pitch competition.",
+      "status": "closed-recurring",
+      "url": "https://usa.visa.com/partner-with-us/visa-everywhere-initiative.html"
+    },
+    {
+      "name": "Venmo Small Business Grant",
+      "funder": "Venmo (PayPal)",
+      "category": "General",
+      "award_amount": "$10,000 (about 20 recipients)",
+      "deadline": "annual (typically opens fall)",
+      "eligibility": "U.S. small businesses; short application with a business story.",
+      "status": "closed-recurring",
+      "url": "https://venmo.com/about/smallbusinessgrant/"
+    },
+    {
+      "name": "Lenovo Evolve Small Grant",
+      "funder": "Lenovo",
+      "category": "General",
+      "award_amount": "$2,500 cash + tech + mentorship",
+      "deadline": "recurring (annual cycles)",
+      "eligibility": "U.S. small businesses; cash plus Lenovo technology and coaching.",
+      "status": "closed-recurring",
+      "url": "https://www.lenovo.com/us/en/evolvesmall/"
+    },
+    {
+      "name": "Bizee Fresh Start Business Grant",
+      "funder": "Bizee (formerly Incfile)",
+      "category": "General",
+      "award_amount": "$2,500 + free incorporation",
+      "deadline": "annual",
+      "eligibility": "Aspiring U.S. entrepreneurs, with emphasis on those who've faced hardship; funds a new business launch.",
+      "status": "closed-recurring",
+      "url": "https://bizee.com/fresh-start-business-grant"
+    },
+    {
+      "name": "Halstead Grant",
+      "funder": "Halstead",
+      "category": "Maker/Creative",
+      "award_amount": "$7,500 + $1,000 in supplies",
+      "deadline": "annual (typically closes ~August)",
+      "eligibility": "Emerging silver/jewelry artists running a new jewelry business (under ~3 years). Written business application.",
+      "status": "closed-recurring",
+      "url": "https://www.halsteadbead.com/halstead-grant"
+    },
+    {
+      "name": "DoorDash Accelerator for Local Restaurants",
+      "funder": "DoorDash",
+      "category": "Restaurant/Retail",
+      "award_amount": "grant + education + marketing credits",
+      "deadline": "recurring (annual cohorts)",
+      "eligibility": "U.S. local/independent restaurants; multi-week program with a capital grant.",
+      "status": "closed-recurring",
+      "url": "https://about.doordash.com/en-us/programs/main-street-strong"
+    },
+    {
+      "name": "Second Service Foundation Military Entrepreneur Challenge",
+      "funder": "Second Service Foundation",
+      "category": "Veteran-Owned",
+      "award_amount": "cash awards (pitch prizes)",
+      "deadline": "recurring (regional challenge events)",
+      "eligibility": "Veteran and military-spouse entrepreneurs; pitch competition with grant prizes.",
+      "status": "closed-recurring",
+      "url": "https://www.secondservicefoundation.org/"
+    },
+    {
+      "name": "1863 Ventures / New Majority grants",
+      "funder": "1863 Ventures",
+      "category": "Minority-Owned",
+      "award_amount": "varies (grant + accelerator)",
+      "deadline": "recurring (program cohorts)",
+      "eligibility": "New Majority (Black, Indigenous, people of color) entrepreneurs scaling from high-potential to high-growth.",
+      "status": "closed-recurring",
+      "url": "https://www.1863ventures.net/"
+    },
+    {
+      "name": "Tillman Scholars (for veteran founders)",
+      "funder": "Pat Tillman Foundation",
+      "category": "Veteran-Owned",
+      "award_amount": "scholarship/grant + network",
+      "deadline": "annual (typically opens late winter)",
+      "eligibility": "Veterans, active service members, and military spouses pursuing growth — including entrepreneurship.",
+      "status": "verify",
+      "url": "https://pattillmanfoundation.org/apply-to-be-a-scholar/"
+    },
+    {
+      "name": "James Beard Foundation Food & Beverage Investment",
+      "funder": "James Beard Foundation",
+      "category": "Restaurant/Retail",
+      "award_amount": "varies (grants/low-interest capital)",
+      "deadline": "recurring (open calls)",
+      "eligibility": "Independent food & beverage businesses, with emphasis on under-represented owners.",
+      "status": "verify",
+      "url": "https://www.jamesbeard.org/foodandbeverage"
+    },
+    {
+      "name": "The Red Backpack Fund",
+      "funder": "GlobalGiving + Spanx by Sara Blakely Foundation",
+      "category": "Women-Owned",
+      "award_amount": "$5,000",
+      "deadline": "periodic (re-launched in waves)",
+      "eligibility": "Women-owned U.S. small businesses; relief-style $5,000 grants released in funding rounds.",
+      "status": "verify",
+      "url": "https://www.globalgiving.org/redbackpackfund/"
+    },
+    {
+      "name": "StartOut Growth Lab",
+      "funder": "StartOut",
+      "category": "Startup/Tech",
+      "award_amount": "accelerator (non-dilutive) + network",
+      "deadline": "recurring (cohorts)",
+      "eligibility": "LGBTQ+-founded scalable startups; virtual accelerator, no equity taken.",
+      "status": "closed-recurring",
+      "url": "https://startout.org/growth-lab/"
+    },
+    {
+      "name": "U.S. Chamber America's Top Small Business Awards",
+      "funder": "U.S. Chamber of Commerce",
+      "category": "General",
+      "award_amount": "$25,000 (grand) + finalist prizes",
+      "deadline": "annual (typically opens spring)",
+      "eligibility": "U.S. small businesses; recognition program with cash awards.",
+      "status": "closed-recurring",
+      "url": "https://www.uschamber.com/co/america-top-small-business"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+[
+  {"email": "dana@example.com", "discipline": "Women-Owned"},
+  {"email": "marcus@example.com", "discipline": "Veteran-Owned"},
+  {"email": "priya@example.com", "discipline": "Startup/Tech"},
+  {"email": "luis@example.com", "discipline": "Restaurant/Retail"},
+  {"email": "ava@example.com", "discipline": "General"}
+]
